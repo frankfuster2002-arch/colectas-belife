@@ -79,7 +79,7 @@ const C=[{"k": "BLIFEELECTROCREATINASACHETS", "n": "ELECTRO BLEND + CREATINA 45 
 {"k": "BLIFESOLIDBODYSOAP", "n": "Body Soap Pack de 6 Piezas", "s": "CPESOL6U113G", "w": {"Walmart": 1, "Coppel": 1}, "u": 0, "q": 0, "qw": "", "d": null, "e": 0, "v": null, "x": "", "g": "c"},
 {"k": "BLIFEDEADSEAMUDMASK350", "n": "Dead Sea Mud Mask 350 g", "s": "CPEDEA350G", "w": {"Walmart": 1, "Coppel": 1}, "u": 0, "q": 0, "qw": "", "d": null, "e": 0, "v": null, "x": "", "g": "c"},
 {"k": "BLIFEELECTROBLEND360GGRAPE", "n": "ELECTRO BLEND GRAPE 360 G", "s": "", "w": {"Coppel": 1}, "u": 0, "q": 0, "qw": "", "d": null, "e": 0, "v": null, "x": "Inactivo", "g": "c"}];
-const ML=[{"rt_": false, "n": "PURE BERBERINE 180 CAPS", "s": "SUPBERC180", "f": 24, "m": 788, "t": 5, "w": "", "p": 4080, "e": 9735, "v": 67.67, "rt": 67.7, "cb": 12.0, "cc": 72, "g": "a"},
+const ML=[{"rt_": false, "n": "PURE BERBERINE 180 CAPS", "s": "SUPBERC180", "f": 24, "m": 800, "t": 5, "w": "", "p": 4080, "e": 9735, "v": 67.67, "rt": 67.7, "cb": 12.2, "cc": 73, "g": "a"},
 {"rt_": false, "n": "MAG KIDS DROPS 60 ML", "s": "SUPMAGKIDL60ML", "f": 0, "m": 240, "t": 40, "w": "30 dic", "p": 0, "e": 1684, "v": 0.0, "rt": 16.0, "cb": 15.0, "cc": 18, "g": "a"},
 {"rt_": false, "n": "Sport Towel 5 pzas. - Kit de 5 Toallas Negro/Gris", "s": "KITSPONEG5U", "f": 0, "m": 215, "t": 0, "w": "", "p": 300, "e": 840, "v": 13.17, "rt": 14.3, "cb": 15.0, "cc": 36, "g": "a"},
 {"rt_": false, "n": "OMEGA 3-6-9 180 CAPS", "s": "SUPOME369C180", "f": 1, "m": 195, "t": 600, "w": "30 dic", "p": 60, "e": 18134, "v": 10.57, "rt": 13.0, "cb": 15.1, "cc": 66, "g": "a"},
@@ -185,10 +185,9 @@ const ML=[{"rt_": false, "n": "PURE BERBERINE 180 CAPS", "s": "SUPBERC180", "f":
 {"rt_": false, "n": "Yoga Block", "s": "ACCYOG2U", "f": 0, "m": 0, "t": 0, "w": "", "p": 0, "e": 0, "v": 0.0, "rt": 0, "cb": 0, "cc": null, "g": "c"},
 {"rt_": false, "n": "Yoga Mat", "s": "ACCYOGMAT", "f": 0, "m": 0, "t": 0, "w": "", "p": 0, "e": 0, "v": 0.0, "rt": 0, "cb": 0, "cc": null, "g": "c"},
 {"rt_": false, "n": "Z BLEND DROPS 60 ML", "s": "SUPZDRL60ML", "f": 0, "m": 0, "t": 0, "w": "", "p": 0, "e": 0, "v": null, "rt": 0, "cb": 0, "cc": null, "g": "c"}];
-const $=i=>document.getElementById(i),e=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=n=>n.toLocaleString('es-MX'),key='agotados-29dic2026';
-let ok={};try{ok=JSON.parse(localStorage.getItem(key))||{}}catch(x){}
+const $=i=>document.getElementById(i),e=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=n=>n.toLocaleString('es-MX');
+const ok={};
 const cp=t=>t?`<b style="white-space:nowrap">${e(t)}</b>`:'Sin asignar';
-const chk=(id,n)=>`<input type="checkbox" id="x-${e(id)}" data-c="${e(id)}" aria-label="Cotejado: ${e(n)}" ${ok[id]?'checked':''}>`;
 const tb=(H,rows)=>rows.length?`<table class="stack"><thead><tr>${H.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(([id,c])=>`<tr class="${ok[id]?'ok':''}">${c.map((x,i)=>`<td data-l="${H[i][0]}" class="${H[i][1]||''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="m">Ninguno en esta plataforma.</p>';
 const NM={Walmart:'Walmart',Coppel:'Coppel',TikTok:'TikTok Shop'};
 const vd=v=>v==null?'s/d':v===0?'0':v<.1?'&lt;0.1':v.toLocaleString('es-MX',{maximumFractionDigits:1}),cv=(p,v)=>p<=0?'0 días':!v?'Sin venta':p/v<1?'Menos de 1 día':f(Math.round(p/v))+' días';
@@ -197,12 +196,12 @@ const RT='<small class="al">Apartadas para retail: no tocar</small>';
 let pl='';
 const todas=$('cp').textContent;
 function cubbo(){
- const H=[['Cotejado'],['Producto'],['SKU definitivo'],...(pl?[]:[['Agotado en']]),['En camino a Cubbo','r go'],['Cobertura al llegar','r'],['Piezas en Cedis','r']];
+ const H=[['Producto'],['SKU definitivo'],...(pl?[]:[['Agotado en']]),['En camino a Cubbo','r go'],['Cobertura al llegar','r'],['Piezas en Cedis','r']];
  const L=C.filter(c=>!pl||c.w[pl]);
  const A=L.filter(c=>c.g==='a');
  $('ct').textContent=pl?NM[pl]:'Walmart, Coppel y TikTok Shop';
  $('cp').textContent=pl?`Sale de Cubbo. De ${L.length} productos agotados, ${A.length} ya van en envío a Cubbo: ${f(A.reduce((s,c)=>s+c.q,0))} piezas que se recolectan el 30 y 31 de diciembre. Cubbo comparte esas piezas entre Walmart, Coppel y TikTok Shop.`:todas;
- const row=c=>[c.k,[chk(c.k,c.n),`<b>${e(c.n)}</b>${c.x?`<small class="al">${e(c.x)}</small>`:''}${c.u?`<small>Queda ${c.u} pieza en Cubbo</small>`:''}`,cp(c.s),...(pl?[]:[Object.keys(c.w).map(p=>NM[p]).join('<br>')]),c.q?`<b>${f(c.q)}</b><small>Colecta ${e(c.qw)}</small>`:'0',c.d?`<b>${c.d} días</b><small>${vd(c.v)} al día</small>`:c.q?'Sin venta registrada':'0 días',f(c.e)]];
+ const row=c=>[c.k,[`<b>${e(c.n)}</b>${c.x?`<small class="al">${e(c.x)}</small>`:''}${c.u?`<small>Queda ${c.u} pieza en Cubbo</small>`:''}`,cp(c.s),...(pl?[]:[Object.keys(c.w).map(p=>NM[p]).join('<br>')]),c.q?`<b>${f(c.q)}</b><small>Colecta ${e(c.qw)}</small>`:'0',c.d?`<b>${c.d} días</b><small>${vd(c.v)} al día</small>`:c.q?'Sin venta registrada':'0 días',f(c.e)]];
  $('cu').innerHTML=[['a','Ya van en envío'],['b','En Cedis, pero con una cantidad muy por debajo de lo necesario para mandar'],['c','Sin piezas en Cedis']].map(([k,t])=>{const R=L.filter(c=>c.g===k);return `<h3>${t} (${R.length})</h3>`+tb(H,R.map(row))}).join('');
 }
 const RL=[{"k": "BLIFEPASTADENTAL2U", "n": "Toothpaste 148g Pack de 2 Piezas (Pasta Dental)", "s": "KITTOO2U148ML", "e": 407, "u": 1, "f": 45}];
@@ -215,7 +214,7 @@ const LV=[{"k": "BLIFEVITAMINAEBIOTIN", "n": "SUPPLEMENT E&B 200 CAPS", "s": "SU
 {"k": "BLIFEMENST180", "n": "MENS T 180 CAPS", "s": "SUPMENTC180", "e": 0},
 {"k": "BLIFEFENUGREEK", "n": "FENUGREEK 180 CAPS", "s": "SUPFENC180", "e": 0}];
 function liver(){
- $('lv').innerHTML=tb([['Cotejado'],['Producto'],['SKU definitivo'],['Piezas en Cedis','r']],LV.map(r=>['lv-'+r.k,[chk('lv-'+r.k,r.n),`<b>${e(r.n)}</b>`,cp(r.s),`<b>${f(r.e)}</b>`]]));
+ $('lv').innerHTML=tb([['Producto'],['SKU definitivo'],['Piezas en Cedis','r']],LV.map(r=>['lv-'+r.k,[`<b>${e(r.n)}</b>`,cp(r.s),`<b>${f(r.e)}</b>`]]));
 }
 const CB=[{"t": false, "k": "BLIFEELECTROCREATINASACHETS", "n": "ELECTRO BLEND + CREATINA 45 SOBRES DE 5G", "s": "SPTELEX45", "u": 0, "v": 12.97, "d": 0.0, "q": 110, "w": "31 dic", "c": 8, "e": 126, "g": "a"},
 {"t": false, "k": "BLIFEICELANDICKRILLOIL90CAPS", "n": "ICELANDIC KRILL OIL DE 90 CAPS", "s": "SUPICEC90", "u": 0, "v": 11.13, "d": 0.0, "q": 0, "w": "", "c": null, "e": 0, "g": "a"},
@@ -640,18 +639,17 @@ const CB=[{"t": false, "k": "BLIFEELECTROCREATINASACHETS", "n": "ELECTRO BLEND +
 {"t": false, "k": "BLIFEARROZINTEG2KG", "n": "Organic Arroz Integral 2 kg", "s": "ORGARRINT2KG", "u": 3, "v": null, "d": null, "q": 0, "w": "", "c": null, "e": 0, "g": "z"},
 {"t": false, "k": "BLIFEPURECITRULLINE600G", "n": "Pure Citrulline 600g", "s": "SPTCITP600G", "u": 55, "v": null, "d": null, "q": 0, "w": "", "c": null, "e": 105, "g": "z"}];
 function bodega(){
- const H=[['Cotejado'],['Producto'],['SKU definitivo'],['Cubbo hoy','r'],['Cobertura','r'],['En camino a Cubbo','r go'],['Piezas en Cedis','r']];
- const row=c=>['cb-'+c.k,[chk('cb-'+c.k,c.n),`<b>${e(c.n)}</b>`,cp(c.s),`<b>${f(c.u)}</b>`,`<b>${c.u<=0?'0 días':c.d==null?'Sin venta':dd(c.d)}</b>${c.v?`<small>${vd(c.v)} al día</small>`:''}${c.c?`<small>${f(c.c)} días con lo que va en camino</small>`:''}`,c.q?`<b>${f(c.q)}</b><small>Colecta ${e(c.w)}</small>`:'0',f(c.e)]];
+ const H=[['Producto'],['SKU definitivo'],['Cubbo hoy','r'],['Cobertura','r'],['En camino a Cubbo','r go'],['Piezas en Cedis','r']];
+ const row=c=>['cb-'+c.k,[`<b>${e(c.n)}</b>`,cp(c.s),`<b>${f(c.u)}</b>`,`<b>${c.u<=0?'0 días':c.d==null?'Sin venta':dd(c.d)}</b>${c.v?`<small>${vd(c.v)} al día</small>`:''}${c.c?`<small>${f(c.c)} días con lo que va en camino</small>`:''}`,c.q?`<b>${f(c.q)}</b><small>Colecta ${e(c.w)}</small>`:'0',f(c.e)]];
  $('cb').innerHTML=[['a','Agotados'],['b','Menos de 15 días'],['c','De 15 a 29 días'],['d','30 días o más'],['z','Con piezas y sin venta registrada']].map(([k,t],i)=>{const R=CB.filter(c=>c.g===k),h=tb(H,R.map(row));return !R.length?'':i<3?`<h3>${t} (${R.length})</h3>${h}`:`<details><summary>${t} (${R.length})</summary>${h}</details>`}).join('');
 }
 function meli(){
  $('dh').hidden=$('d').hidden=!ML.some(r=>r.g==='d');
- const H=[['Cotejado'],['Producto'],['SKU definitivo'],['Full hoy','r'],['Piezas manuales','r go'],['Cobertura','r'],['En camino a Full','r'],['Piezas en Cedis','r']];
- for(const k of 'abcd')$(k).innerHTML=tb(H,ML.filter(r=>r.g===k).map(r=>{const id='ml-'+(r.s||r.n);return [id,[chk(id,r.n),`<b>${e(r.n)}</b>${r.rt_?RT:''}`,cp(r.s),f(r.f),r.m?`<b>${f(r.m)}</b>`:'0',`<b>${r.cb?dd(r.cb):'0 días'}</b>${r.rt>=.1&&(r.m||r.cc)?`<small>${vd(r.rt)} al día</small>`:''}${r.cc?`<small>${f(r.cc)} días con lo que va en camino</small>`:''}`,(r.t||!r.p?f(r.t):'')+(r.w?`<small>Colecta ${e(r.w)}</small>`:'')+(r.p?(r.t?`<small>Más ${f(r.p)} por confirmar fecha de recolección</small>`:`${f(r.p)}<small>Por confirmar fecha de recolección</small>`):''),f(r.e)]]}));
+ const H=[['Producto'],['SKU definitivo'],['Full hoy','r'],['Piezas manuales','r go'],['Cobertura','r'],['En camino a Full','r'],['Piezas en Cedis','r']];
+ for(const k of 'abcd')$(k).innerHTML=tb(H,ML.filter(r=>r.g===k).map(r=>{const id='ml-'+(r.s||r.n);return [id,[`<b>${e(r.n)}</b>${r.rt_?RT:''}`,cp(r.s),f(r.f),r.m?`<b>${f(r.m)}</b>`:'0',`<b>${r.cb?dd(r.cb):'0 días'}</b>${r.rt>=.1&&(r.m||r.cc)?`<small>${vd(r.rt)} al día</small>`:''}${r.cc?`<small>${f(r.cc)} días con lo que va en camino</small>`:''}`,(r.t||!r.p?f(r.t):'')+(r.w?`<small>Colecta ${e(r.w)}</small>`:'')+(r.p?(r.t?`<small>Más ${f(r.p)} por confirmar fecha de recolección</small>`:`${f(r.p)}<small>Por confirmar fecha de recolección</small>`):''),f(r.e)]]}));
 }
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('pf').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;ver(b.dataset.p);try{history.replaceState(null,'','#'+(HS[b.dataset.p]||'todas'))}catch(x){}});
-document.addEventListener('change',v=>{const c=v.target.dataset.c;if(!c)return;ok[c]=v.target.checked;v.target.closest('tr').classList.toggle('ok',v.target.checked);try{localStorage.setItem(key,JSON.stringify(ok))}catch(x){}});
 const HS={Cubbo:'cubbo',ML:'mercado-libre',Liverpool:'liverpool',Claro:'claro-shop',Walmart:'walmart',Coppel:'coppel',TikTok:'tiktok'};
 function ver(p){const q=NM[p]?p:'';pl=q;document.querySelector('main').dataset.v=p;retail(p);$('cus').hidden=!!p&&!NM[p];$('lvs').hidden=!!p&&p!=='Liverpool';$('cls').hidden=p!=='Claro';$('cub').hidden=p!=='Cubbo';$('mls').hidden=!!p&&p!=='ML';for(const x of $('pf').children)x.setAttribute('aria-pressed',x.dataset.p===p);cubbo()}
 const ini=()=>ver(Object.keys(HS).find(k=>'#'+HS[k]===location.hash)||'');
